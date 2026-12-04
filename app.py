@@ -64,7 +64,8 @@ fiis = [
     "VISC11.SA"
 ]
 
-btc = ["BTC-USD"]
+# A seção "Diversos" mantém o Bitcoin e inclui os dois ETFs.
+diversos = ["BTC-USD", "WRLD11.SA", "IVVB11.SA"]
 
 # =========================
 # CÁLCULO IFR 14 SEMANAL
@@ -188,7 +189,7 @@ def gerar_tabela(lista, tipo="acao"):
         ifr, minimo, maximo = calcular_ifr(ativo)
         nome = ativo.replace(".SA", "").replace("-USD", "")
 
-        if tipo == "btc":
+        if ativo == "BTC-USD":
             link_tv = "https://www.tradingview.com/chart/?symbol=BTCUSD"
         else:
             link_tv = f"https://www.tradingview.com/chart/?symbol=BMFBOVESPA:{nome}"
@@ -262,9 +263,9 @@ styled_fiis = df_fiis.style.map(color_ifr, subset=["IFR 14"]) \
                             .map(color_termometro, subset=["Termômetro"])
 st.markdown(styled_fiis.hide(axis="index").to_html(escape=False), unsafe_allow_html=True)
 
-# BTC
-st.subheader("Bitcoin")
-df_btc = gerar_tabela(btc, tipo="btc")
-styled_btc = df_btc.style.map(color_ifr, subset=["IFR 14"]) \
-                          .map(color_termometro, subset=["Termômetro"])
-st.markdown(styled_btc.hide(axis="index").to_html(escape=False), unsafe_allow_html=True)
+# DIVERSOS
+st.subheader("Diversos")
+df_diversos = gerar_tabela(diversos, tipo="diversos")
+styled_diversos = df_diversos.style.map(color_ifr, subset=["IFR 14"]) \
+                                  .map(color_termometro, subset=["Termômetro"])
+st.markdown(styled_diversos.hide(axis="index").to_html(escape=False), unsafe_allow_html=True)
